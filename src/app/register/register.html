@@ -1,0 +1,23 @@
+<div class="contenedor">
+  <div class="register-box">
+    <h2>Registro de Usuario</h2>
+
+    <label>Nombre Completo</label>
+    <input type="text" [(ngModel)]="usuario.nombre" placeholder="Ingrese su nombre completo">
+
+    <label>Correo Electrónico</label>
+    <input type="email" [(ngModel)]="usuario.correo" placeholder="correo@ejemplo.com">
+
+    <label>Contraseña</label>
+    <input type="password" [(ngModel)]="usuario.password" placeholder="Mínimo 6 caracteres">
+
+    <label>Confirmar Contraseña</label>
+    <input type="password" [(ngModel)]="usuario.confirmarPassword" placeholder="Repita su contraseña">
+
+    <button (click)="registrarse()">Registrarse</button>
+
+    
+      
+    
+  </div>
+</div>

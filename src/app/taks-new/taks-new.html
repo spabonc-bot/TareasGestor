@@ -1,0 +1,25 @@
+<div class="tarjeta-formulario">
+  <h3>Nueva Tarea</h3>
+
+  <label>Título</label>
+  <input type="text" [(ngModel)]="tarea.titulo" placeholder="Ingrese el título">
+
+  <label>Descripción</label>
+  <textarea [(ngModel)]="tarea.descripcion" rows="3" placeholder="Ingrese la descripción"></textarea>
+
+  <label>Prioridad</label>
+  <select [(ngModel)]="tarea.prioridad">
+    <option value="alta">Alta</option>
+    <option value="media">Media</option>
+    <option value="baja">Baja</option>
+  </select>
+
+  <label>Estado</label>
+  <select [(ngModel)]="tarea.estado">
+    <option value="pendiente">Pendiente</option>
+    <option value="progreso">En Progreso</option>
+    <option value="completado">Completado</option>
+  </select>
+
+  <button (click)="agregarTarea()">Agregar Tarea</button>
+</div>
