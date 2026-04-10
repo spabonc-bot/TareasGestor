@@ -1,0 +1,49 @@
+<div class="contenedor">
+  <div class="header">
+    <h1>Gestor Tareas</h1>
+    <button class="cerrar" (click)="cerrarSesion()">Cerrar Sesión</button>
+  </div>
+
+  
+  <button class="btn-nueva" (click)="irANuevaTarea()">+ Nueva Tarea</button>
+
+ 
+  <div class="filtros">
+    <button [class.activo]="filtroActual === 'todas'" (click)="filtroActual = 'todas'">Todos</button>
+    <button [class.activo]="filtroActual === 'pendiente'" (click)="filtroActual = 'pendiente'">Pendiente</button>
+    <button [class.activo]="filtroActual === 'progreso'" (click)="filtroActual = 'progreso'">En Progreso</button>
+    <button [class.activo]="filtroActual === 'completado'" (click)="filtroActual = 'completado'">Completado</button>
+  </div>
+
+ 
+  <div class="tarjetas">
+    <div class="tarjeta" *ngFor="let t of tareasFiltradas(); let i = index" [class.completada]="t.estado === 'completado'">
+  <div class="tarjeta-header">
+    <h3>{{ t.titulo }}</h3>
+    <span class="prioridad" [class]="t.prioridad">{{ t.prioridad }}</span>
+  </div>
+  <div class="tarjeta-body">
+    <p>{{ t.descripcion }}</p>
+  </div>
+  <div class="tarjeta-footer">
+    <select [(ngModel)]="t.estado" (change)="cambiarEstado(t, t.estado)">
+      <option value="pendiente">Pendiente</option>
+      <option value="progreso">En Progreso</option>
+      <option value="completado">Completado</option>
+    </select>
+    <div class="acciones">
+      <i class="fas fa-edit" (click)="editarTarea(i)" title="Editar"></i>
+      <i class="fas fa-trash" (click)="eliminarTarea(i)" title="Eliminar"></i>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <div class="vacio" *ngIf="tareasFiltradas().length === 0">
+    <p>No hay tareas</p>
+  </div>
+
+  <div class="contador" *ngIf="listaTareas.length > 0">
+    <p>Total: {{ listaTareas.length }} / 10 tareas</p>
+  </div>
+</div>

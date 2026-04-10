@@ -1,0 +1,19 @@
+<div class="contenedor">
+  <div class="login-box">
+    <h2>Iniciar Sesión</h2>
+
+    <label>Usuario</label>
+    <input 
+      type="text" 
+      [(ngModel)]="Usuario" 
+      placeholder="Ingrese su nombre de usuario">
+
+    <label>Código de Acceso</label>
+    <input 
+      type="password" 
+      [(ngModel)]="password" 
+      placeholder="Ingrese su contraseña">
+
+    <button (click)="iniciarSesion()">Ingresar</button>
+  </div>
+</div>

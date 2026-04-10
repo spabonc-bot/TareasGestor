@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "titulo": "Revisar correos",
+    "descripcion": "Responder correos pendientes",
+    "prioridad": "alta",
+    "estado": "pendiente"
+  },
+  {
+    "id": 2,
+    "titulo": "Hacer ejercicio",
+    "descripcion": "30 minutos de cardio",
+    "prioridad": "media",
+    "estado": "progreso"
+  }
+]
